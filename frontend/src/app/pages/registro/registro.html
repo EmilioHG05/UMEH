@@ -1,0 +1,76 @@
+<div class="card">
+  <div class="card-header">
+    <h1>Registro de pacientes</h1>
+    <form class="tools">
+      <div class="look">
+        <label for="look">Buscar nombre:</label>
+        <input type="text" id="look" name="look">
+      </div>
+      <div class="filter">
+        <label for="filter">Filtrar por:</label>
+        <select id="filter" name="filter">
+          <option value="" disabled selected>Seleccione</option>
+          <option value="alfabetico">Alfabético</option>
+          <option value="reciente">Más reciente</option>
+          <option value="antiguo">Más antiguo</option>
+        </select>
+      </div>
+    </form>
+  </div>
+
+  <div class="card-body">
+    <table class="data-table">
+      <thead> 
+        <tr>
+          <th>Nombre</th>
+          <th>Apellidos</th>
+          <th>Teléfono</th>
+          <th>Correo electrónico</th>
+          <th>Sexo</th>
+          <th>Domicilio</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let paciente of pacientes">
+          <td>{{ paciente.nombre }}</td>
+          <td>{{ paciente.apellidos }}</td>
+          <td>{{ paciente.telefono }}</td>
+          <td>{{ paciente.correo }}</td>
+          <td>{{ paciente.sexo }}</td>
+          <td>{{ paciente.calle }} #{{ paciente.num }}, Col. {{ paciente.colonia }}, C.P. {{ paciente.codigo_postal }}</td>
+          <td class="actions-cell">
+            <button class="action-btnP edit-btnP" (click)="openEditModal(paciente)">
+              <img src="assets/img/edit.png" class="btn-iconP">
+            </button>
+            <button class="action-btnP delete-btnP" (click)="borrarPaciente(paciente.id_paciente)">
+              <img src="assets/img/delet.png" class="btn-iconP">
+            </button>  
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="pagination-controls">
+  <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">
+    &lt; Anterior
+  </button>
+
+  <button *ngFor="let page of getPages()" 
+          (click)="goToPage(page)"
+          [class.active]="page === currentPage">
+    {{ page }}
+  </button>
+
+  <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage * itemsPerPage >= totalItems">
+    Siguiente &gt;
+  </button>
+</div>
+  </div>
+</div>
+
+<app-edit-paciente-modal
+  *ngIf="isModalVisible"
+  (close)="closeModal()"
+  [paciente]="pacienteSeleccionado"
+  (pacienteActualizado)="recargarPacientes()">
+</app-edit-paciente-modal>

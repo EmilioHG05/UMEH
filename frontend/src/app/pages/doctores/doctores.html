@@ -1,0 +1,98 @@
+<!-- 1. Envolvemos todo en la clase 'card' para el fondo blanco y la sombra -->
+<div class="card">
+
+  <!-- 2. Encabezado para el formulario de registro -->
+  <div class="card-header">
+    <h1>Registro de doctores</h1>
+  </div>
+  
+  <div class="card-body">
+    <!-- El (ngSubmit) en el <form> es la forma correcta de manejar el envío -->
+    <form class="doctor-form" (ngSubmit)="onSubmit()">
+  
+  <div class="form-row">
+    <div class="form-group">
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" [(ngModel)]="doctorData.nombre" required>
+    </div>
+    <div class="form-group">
+      <label for="apellidos">Apellidos</label>
+      <input type="text" id="apellidos" name="apellidos" [(ngModel)]="doctorData.apellidos" required>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="cedula_prof">Cédula Profesional</label>
+      <input type="text" id="cedula_prof" name="cedula_prof" [(ngModel)]="doctorData.cedula_prof" required>
+    </div>
+    <div class="form-group">
+      <label for="especialidad">Especialidad</label>
+      <input type="text" id="especialidad" name="especialidad" [(ngModel)]="doctorData.especialidad">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="telefono">Teléfono</label>
+      <input type="tel" id="telefono" name="telefono" [(ngModel)]="doctorData.telefono">
+    </div>
+    <div class="form-group">
+      <label for="correo">Correo electrónico</label>
+      <input type="email" id="correo" name="correo" [(ngModel)]="doctorData.correo">
+    </div>
+  </div>
+  
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Registrar doctor</button>
+  </div>
+
+</form>
+  </div>
+
+</div>
+
+<!-- La tabla irá en una tarjeta separada para un look más limpio -->
+<div class="card">
+  <div class="card-body">
+    <table class="data-table">
+      <thead> 
+        <tr>
+          <th>Nombre</th>
+          <th>Apellidos</th>
+          <th>Cédula Profesional</th>
+          <th>Teléfono</th>
+          <th>Especialidad</th>
+          <th>Correo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr *ngFor="let medico of medicos">
+            <td>{{ medico.nombre }}</td>
+            <td>{{ medico.apellidos }}</td>
+            <td>{{ medico.cedula_prof }}</td>
+            <td>{{ medico.telefono }}</td>
+            <td>{{ medico.especialidad }}</td>
+            <td>{{ medico.correo }}</td>
+            <td class="actions-cell">
+              <button class="action-btn edit-btn" (click)="openEditModal(medico)">
+                    <img src="assets/img/edit.png" class="btn-icon">
+                    </button>
+                    <button class="action-btn delete-btn" (click)="borrarMedico(medico.id_medico)">
+                    <img src="assets/img/delet.png" class="btn-icon">
+                    </button> 
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<app-edit-doctor-modal
+  *ngIf="isModalVisible"
+  [doctor]="medicoSeleccionado"
+  (doctorActualizado)="recargarMedicos()"
+  (close)="closeModal()">
+</app-edit-doctor-modal>

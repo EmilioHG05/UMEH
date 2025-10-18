@@ -1,0 +1,135 @@
+/* La tarjeta principal que contiene todo el formulario */
+.card {
+  background-color: #fff;
+  border-radius: 8px; 
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+  max-width: 1450px;
+  margin: 0 auto; 
+}
+
+
+.card-header h1 {
+  margin: 0 0 24px 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+
+.card-body {
+  padding-top: 16px;
+}
+
+/* Título para la sección de 'Domicilio' */
+.section-title {
+  font-size: 18px;
+  margin: 24px 0;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+  font-weight: 600;
+}
+
+/* Contenedor para poner campos en dos columnas */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr; 
+  gap: 24px; 
+}
+
+/* Contenedor para cada par de etiqueta y campo de texto */
+.form-group {
+  display: flex;
+  flex-direction: column; 
+  margin-bottom: 20px;
+}
+
+/* Estilo para las etiquetas */
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+/* Estilo unificado para todos los inputs y selects */
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Efecto al hacer clic en un campo */
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #0d6efd; 
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+}
+
+/* Contenedor para los botones al final */
+.form-actions {
+  display: flex;
+  justify-content: flex-end; 
+  gap: 10px; 
+  margin-top: 24px;
+  border-top: 1px solid #eee;
+  padding-top: 24px;
+}
+
+    /* Contenedor para el grupo de botones de radio */
+.radio-group {
+  display: flex;
+  align-items: center;
+  gap: 20px; 
+  border: 1px solid #ccc; 
+  border-radius: 6px;
+  padding: 10px 12px;
+  background-color: #fff; 
+}
+
+/* Contenedor para cada par de input y label */
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 6px; 
+}
+
+.radio-option label {
+  margin-bottom: 0;
+  font-weight: normal;
+  color: #333;
+}
+
+/* Estilo base para los botones */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.2s;
+}
+
+/* Estilo para el botón principal (Guardar) */
+.btn-primary {
+  background-color: #0d6efd;
+  color: white;
+}
+.btn-primary:hover {
+  background-color: #0b5ed7;
+}
+
+/* Estilo para el botón secundario (Ver Registros) */
+.btn-secondary {
+  background-color: #e9ecef;
+  color: #333;
+}
+.btn-secondary:hover {
+  background-color: #d3d9df;
+}

@@ -1,0 +1,20 @@
+/* en src/styles.css */
+
+/*
+  Esta es una regla global y muy potente.
+  Le dice a CUALQUIER elemento con la clase .form-row en TODA la aplicación
+  que DEBE usar un grid y tener espacio.
+*/
+.form-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 24px !important;
+}
+
+/*
+  Esta regla asegura que los form-group tengan un margen inferior
+  para separar las filas.
+*/
+.form-group {
+    margin-bottom: 20px !important;
+}

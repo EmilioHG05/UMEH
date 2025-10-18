@@ -1,0 +1,15 @@
+.layout {
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.main-content {
+    position: fixed;
+    top: 10px; /* desde top de layout */
+    left: 100px; /* espacio para sidebar */
+    height: calc(100vh - 30px - 25px); /* altura total - footer - top */
+    width: 90%; /* todo el ancho restante */
+    /*overflow-y: auto; scroll interno si hace falta */
+    padding-bottom: 30px; /* espacio para footer */
+    transition: left 0.3s ease, width 0.3s ease;
+}
